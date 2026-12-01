@@ -54,10 +54,14 @@ public class connector {
     }
     private static void function2() {
         try {
-            String query2 = "insert into Job values(4, Marketing)";
+            String query2 = "insert into Job values(4, " +'"'+ "Marketing"+'"'+");";
+            System.out.println(query2);
             Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
             Statement statement = conn.createStatement();
-            ResultSet rs = statement.executeQuery(query2);
+            PreparedStatement p = conn.prepareStatement(query2);
+            p.execute();
+            String query1 = "SELECT * FROM Job";
+            ResultSet rs = statement.executeQuery(query1);
             int JobID = rs.getInt("JobID");
             String JobName = rs.getString("JobName");
             System.out.println("Inserted => JobID" + JobID + " Job Name" + JobName);
@@ -73,7 +77,9 @@ public class connector {
             String query3 = "UPDATE Job SET JobName = Vet WHERE JobID = 4";
             Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
             Statement statement = conn.createStatement();
-            ResultSet rs = statement.executeQuery(query3);
+            String query1 = "SELECT * FROM Job";
+            statement.execute(query3);
+            ResultSet rs = statement.executeQuery(query1);
             int JobID = rs.getInt("JobID");
             String JobName = rs.getString("JobName");
             System.out.println("Updated => JobID" + JobID + " Job Name" + JobName);
@@ -89,7 +95,9 @@ public class connector {
             String query4 = "DELETE FROM Job WHERE JobID = 4";
             Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
             Statement statement = conn.createStatement();
-            statement.executeQuery(query4);
+            String query1 = "SELECT * FROM Job";
+            statement.execute(query4);
+            ResultSet rs = statement.executeQuery(query1);
             System.out.println("Deleted the Job with ID 4");
             
         } catch (SQLException e) {
